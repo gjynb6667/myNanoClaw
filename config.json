@@ -1,0 +1,42 @@
+{
+    "api_key": "sk-zdrsgiwptqdjrfkladwfdzraeccihjjnfswecmirhvrwnvxu",
+    "base_url": "https://api.siliconflow.cn/v1",
+    "models": {
+        "main": "Pro/zai-org/GLM-5.1",
+        "subagent": "Qwen/Qwen3.5-35B-A3B",
+        "cheap": "Qwen/Qwen3.5-4B"
+    },
+    "workspace": ".",
+    "mcp_servers": {
+        "poetry": {
+            "command": "python",
+            "args": ["mcp_servers/poetry_server.py"],
+            "description": "古诗词查询服务"
+        },
+            "filesystem": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-filesystem", "./"],
+            "description": "文件系统操作（社区 MCP Server）"
+        },
+        "database": {
+        "command": "python",
+        "args": ["-m", "mcp_server_sqlite", "--db-path", "data/mydata.db"],
+        "description": "SQLite 数据库查询"
+        }
+    },
+    "max_iterations": 32,
+    "identity_file": "identity.md",
+    "feishu": {
+        "app_id": "cli_aaa26e840e615bb7",
+        "app_secret": "1495vbsOBMKslGkq8lDUpgmqwwWBn1Wo"
+    },
+    "qq": {
+        "app_id": "1904144062",
+        "app_secret": "uiIeldGdmgLliRyI"
+    },
+    "web": {
+        "enabled": true,
+        "host": "0.0.0.0",
+        "port": 8080
+    }
+}
